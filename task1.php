@@ -1,50 +1,44 @@
 <?php
-class Book {
-    public $title;
-    public $author;
-    private $year;
-    private $pages;
+class Fraction {
+    private $numerator;
+    private $denominator;
+    const DEFAULT_DENOMINATOR = 1;
 
-    public function __construct($title, $author, $year, $pages) {
-        $this->title = $title;
-        $this->author = $author;
-        $this->setYear($year);
-        $this->pages = $pages;
-    }
-
-    public function getInfo() {
-        $y = $this->year === 0 ? "год неизвестен" : $this->year . " г.";
-        return "\"{$this->title}\", {$this->author}, {$y}, {$this->pages} стр.";
-    }
-
-    public function isThick() {
-        return $this->pages > 500;
-    }
-
-    public function getYear() {
-        return $this->year;
-    }
-
-    public function setYear($y) {
-        if ($y < 1450 || $y > (int)date("Y")) {
-            $this->year = 0;
+    public function __construct($numerator, $denominator) {
+        $this->numerator = $numerator;
+        if ($denominator == 0) {
+            echo "⚠ Знаменатель не может быть 0, установлено значение по умолчанию: " . self::DEFAULT_DENOMINATOR . "<br>";
+            $this->denominator = self::DEFAULT_DENOMINATOR;
         } else {
-            $this->year = $y;
+            $this->denominator = $denominator;
         }
     }
-}
 
-$book1 = new Book("Война и мир", "Л. Н. Толстой", 1869, 1225);
-$book2 = new Book("Мастер и Маргарита", "М. А. Булгаков", 1967, 480);
-$book3 = new Book("Неизвестная книга", "Автор", 1200, 300);
-
-$books = [$book1, $book2, $book3];
-
-foreach ($books as $b) {
-    echo $b->getInfo();
-    if ($b->isThick()) {
-        echo " — объёмное издание";
+    public function __toString() {
+        return "{$this->numerator}/{$this->denominator}";
     }
-    echo "<br>";
+
+    public function toDecimal() {
+        return round($this->numerator / $this->denominator, 2);
+    }
+
+    public function __get($name) {
+        if ($name === 'decimal') {
+            return $this->toDecimal();
+        } elseif ($name === 'numerator') {
+            return $this->numerator;
+        } elseif ($name === 'denominator') {
+            return $this->denominator;
+        }
+        return "нет такого свойства";
+    }
 }
+
+$f1 = new Fraction(3, 4);
+echo "Дробь: $f1<br>";
+echo "Десятичное: " . $f1->decimal . "<br><br>";
+
+$f2 = new Fraction(10, 0);
+echo "Дробь: $f2<br>";
+echo "Десятичное: " . $f2->decimal . "<br>";
 ?>
