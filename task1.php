@@ -1,50 +1,63 @@
 <?php
-class Book {
-    public $title;
-    public $author;
-    private $year;
-    private $pages;
+abstract class Animal {
+    public $name;
 
-    public function __construct($title, $author, $year, $pages) {
-        $this->title = $title;
-        $this->author = $author;
-        $this->setYear($year);
-        $this->pages = $pages;
+    public function __construct($name) {
+        $this->name = $name;
     }
 
-    public function getInfo() {
-        $y = $this->year === 0 ? "год неизвестен" : $this->year . " г.";
-        return "\"{$this->title}\", {$this->author}, {$y}, {$this->pages} стр.";
-    }
+    abstract public function makeSound();
 
-    public function isThick() {
-        return $this->pages > 500;
-    }
-
-    public function getYear() {
-        return $this->year;
-    }
-
-    public function setYear($y) {
-        if ($y < 1450 || $y > (int)date("Y")) {
-            $this->year = 0;
-        } else {
-            $this->year = $y;
-        }
+    public function introduce() {
+        echo "Меня зовут {$this->name}, и я говорю: " . $this->makeSound() . "<br>";
     }
 }
 
-$book1 = new Book("Война и мир", "Л. Н. Толстой", 1869, 1225);
-$book2 = new Book("Мастер и Маргарита", "М. А. Булгаков", 1967, 480);
-$book3 = new Book("Неизвестная книга", "Автор", 1200, 300);
+interface Pet {
+    public function play();
+}
 
-$books = [$book1, $book2, $book3];
-
-foreach ($books as $b) {
-    echo $b->getInfo();
-    if ($b->isThick()) {
-        echo " — объёмное издание";
+class Dog extends Animal implements Pet {
+    public function makeSound() {
+        return "Гав!";
     }
-    echo "<br>";
+
+    public function play() {
+        echo "{$this->name} играет с мячом<br>";
+    }
+}
+
+class Cat extends Animal implements Pet {
+    public function makeSound() {
+        return "Мяу!";
+    }
+
+    public function play() {
+        echo "{$this->name} играет с клубком<br>";
+    }
+}
+
+class Cow extends Animal {
+    public function makeSound() {
+        return "Му-у!";
+    }
+}
+
+$animals = [
+    new Dog("Бобик"),
+    new Cat("Мурка"),
+    new Cow("Бурёнка"),
+];
+
+echo "<b>Знакомство:</b><br>";
+foreach ($animals as $animal) {
+    $animal->introduce();
+}
+
+echo "<br><b>Игры домашних питомцев:</b><br>";
+foreach ($animals as $animal) {
+    if ($animal instanceof Pet) {
+        $animal->play();
+    }
 }
 ?>

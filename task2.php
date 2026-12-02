@@ -1,69 +1,88 @@
 <?php
-class Product {
-    public $title;
-    public $price;
+trait Formatter {
+    public static $uppercase = false;
 
-    public function __construct($title, $price) {
-        $this->title = $title;
-        $this->price = $price;
-    }
-
-    public function printInfo() {
-        echo "{$this->title} — {$this->price} руб.<br>";
+    public function format($text) {
+        $time = date("d.m.Y H:i");
+        $result = "[$time] $text";
+        if (self::$uppercase) {
+            $result = mb_strtoupper($result);
+        }
+        return $result;
     }
 }
 
-class Cart {
-    private $items = [];
-    public static $totalCarts = 0;
+interface Notifiable {
+    public function send($message);
+    public function getChannel();
+}
 
-    public function __construct() {
-        self::$totalCarts++;
+abstract class Notification implements Notifiable {
+    use Formatter;
+
+    protected $recipient;
+
+    public function __construct($recipient) {
+        $this->recipient = $recipient;
     }
 
-    public function addProduct(Product $p) {
-        $this->items[] = $p;
-    }
+    abstract public function send($message);
 
-    public function getTotal() {
-        $sum = 0;
-        foreach ($this->items as $item) {
-            $sum += $item->price;
-        }
-        return $sum;
-    }
-
-    public function getCount() {
-        return count($this->items);
-    }
-
-    public function printReceipt() {
-        echo "<h3>Чек</h3>";
-        foreach ($this->items as $item) {
-            echo "{$item->title} — {$item->price} руб.<br>";
-        }
-        $total = $this->getTotal();
-        echo "<hr>Товаров: {$this->getCount()}<br>";
-        if ($total > 10000) {
-            $discount = $total * 0.05;
-            echo "Скидка 5%: {$discount} руб.<br>";
-            $total -= $discount;
-        }
-        echo "<b>Итого: {$total} руб.</b><br>";
+    public function log($message) {
+        echo $this->format("Канал: " . $this->getChannel() . " | Получатель: {$this->recipient} | $message") . "<br>";
     }
 }
 
-$cart = new Cart();
-$cart->addProduct(new Product("Смартфон", 25000));
-$cart->addProduct(new Product("Наушники", 3500));
-$cart->addProduct(new Product("Чехол", 900));
-$cart->addProduct(new Product("Зарядка", 1200));
+class EmailNotification extends Notification {
+    public function getChannel() {
+        return "Email";
+    }
 
-$cart->printReceipt();
+    public function send($message) {
+        echo "Письмо отправлено на {$this->recipient}: $message<br>";
+        $this->log("Отправлено");
+    }
+}
 
-echo "<br>Всего создано корзин: " . Cart::$totalCarts . "<br>";
+class SmsNotification extends Notification {
+    public function getChannel() {
+        return "SMS";
+    }
 
-$cart2 = new Cart();
-$cart2->addProduct(new Product("Книга", 500));
-echo "Всего создано корзин: " . Cart::$totalCarts . "<br>";
+    public function send($message) {
+        echo "SMS на номер {$this->recipient}: $message<br>";
+        $this->log("Отправлено");
+    }
+}
+
+class PushNotification extends Notification {
+    public function getChannel() {
+        return "Push";
+    }
+
+    public function send($message) {
+        echo "Push-уведомление для {$this->recipient}: $message<br>";
+        $this->log("Отправлено");
+    }
+}
+
+function notifyAll(array $channels, $message) {
+    foreach ($channels as $channel) {
+        $channel->send($message);
+    }
+}
+
+$message = "Завтра переносится пара по информатике";
+
+$notifications = [
+    new EmailNotification("student@example.com"),
+    new SmsNotification("+79001234567"),
+    new PushNotification("device_12345"),
+];
+
+notifyAll($notifications, $message);
+
+echo "<br><b>Тест с заглавными буквами:</b><br>";
+Formatter::$uppercase = true;
+notifyAll($notifications, $message);
 ?>
