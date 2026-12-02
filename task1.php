@@ -1,23 +1,23 @@
 <?php
-class Fraction {
+class Fraction { //fraction=дробь
     private $numerator;
     private $denominator;
-    const DEFAULT_DENOMINATOR = 1;
-
+    const DEFAULT_DENOMINATOR = 1;//по умолчанию знаменатель 1
+//создание дроби
     public function __construct($numerator, $denominator) {
         $this->numerator = $numerator;
         if ($denominator == 0) {
-            echo "⚠ Знаменатель не может быть 0, установлено значение по умолчанию: " . self::DEFAULT_DENOMINATOR . "<br>";
+            echo " Знаменатель не может быть 0, установлено значение по умолчанию: " . self::DEFAULT_DENOMINATOR . "<br>";
             $this->denominator = self::DEFAULT_DENOMINATOR;
         } else {
             $this->denominator = $denominator;
         }
     }
-
+//делаем дробь строкой
     public function __toString() {
         return "{$this->numerator}/{$this->denominator}";
     }
-
+//округляем до 2 символов после запятой
     public function toDecimal() {
         return round($this->numerator / $this->denominator, 2);
     }
