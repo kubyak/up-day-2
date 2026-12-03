@@ -17,12 +17,12 @@ class GameCharacter {
     }
 
     public function takeDamage($dmg) {
-        $this->hp = max(0, $this->hp - $dmg);
+        $this->hp = max(0, $this->hp - $dmg); //хп от урона не может опуститься ниже 0
         $this->log[] = "Получен урон: $dmg (осталось HP: {$this->hp})";
     }
 
     public function heal($amount) {
-        $this->hp = min(self::MAX_HP, $this->hp + $amount);
+        $this->hp = min(self::MAX_HP, $this->hp + $amount);//лечение не может сделать хп больше максимального
         $this->log[] = "Лечение: +$amount (HP: {$this->hp})";
     }
 
@@ -37,7 +37,7 @@ class GameCharacter {
 
     public function __call($name, $args) {
         if (str_starts_with($name, 'attackWith')) {
-            $weapon = substr($name, 10);
+            $weapon = substr($name, 10);//убирает 10 символов первых
             $dmg = rand(self::MIN_DAMAGE, self::MAX_DAMAGE);
             $target = $args[0] ?? 'неизвестно';
             $this->log[] = "Атака оружием $weapon: урон $dmg по цели '$target'";
