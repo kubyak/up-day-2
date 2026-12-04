@@ -15,14 +15,14 @@ class Product {
 
 class Cart {
     private $items = [];
-    public static $totalCarts = 0;
+    public static $totalCarts = 0; //общий счетчик корзин
 
     public function __construct() {
-        self::$totalCarts++;
+        self::$totalCarts++;//чтобы при добавлении новой корзины их общее количесвто увеличивалось
     }
 
     public function addProduct(Product $p) {
-        $this->items[] = $p;
+        $this->items[] = $p; //принять можно только продукты
     }
 
     public function getTotal() {
@@ -34,10 +34,10 @@ class Cart {
     }
 
     public function getCount() {
-        return count($this->items);
+        return count($this->items); //посмотреть количество товаров в корзине
     }
 
-    public function printReceipt() {
+    public function printReceipt() { 
         echo "<h3>Чек</h3>";
         foreach ($this->items as $item) {
             echo "{$item->title} — {$item->price} руб.<br>";
