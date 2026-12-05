@@ -56,7 +56,7 @@ foreach ($animals as $animal) {
 
 echo "<br><b>Игры домашних питомцев:</b><br>";
 foreach ($animals as $animal) {
-    if ($animal instanceof Pet) {
+    if ($animal instanceof Pet) { //проверка реализованы ли все методы
         $animal->play();
     }
 }
