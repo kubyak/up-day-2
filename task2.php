@@ -6,13 +6,13 @@ trait Formatter {
         $time = date("d.m.Y H:i");
         $result = "[$time] $text";
         if (self::$uppercase) {
-            $result = mb_strtoupper($result);
+            $result = mb_strtoupper($result);//превращаем текст в заглавные буквы
         }
         return $result;
     }
 }
 
-interface Notifiable {
+interface Notifiable { //что должно делать уведомление
     public function send($message);
     public function getChannel();
 }
@@ -23,7 +23,7 @@ abstract class Notification implements Notifiable {
     protected $recipient;
 
     public function __construct($recipient) {
-        $this->recipient = $recipient;
+        $this->recipient = $recipient; //$recipient-получатель уведомления
     }
 
     abstract public function send($message);
