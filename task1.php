@@ -24,7 +24,7 @@ class Fraction { //fraction=дробь
 
     public function __get($name) {
         if ($name === 'decimal') {
-            return $this->toDecimal();
+            return $this->toDecimal(); //результат деления
         } elseif ($name === 'numerator') {
             return $this->numerator;
         } elseif ($name === 'denominator') {
