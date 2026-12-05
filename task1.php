@@ -39,7 +39,7 @@ $book2 = new Book("Мастер и Маргарита", "М. А. Булгако�
 $book3 = new Book("Неизвестная книга", "Автор", 1200, 300);
 
 $books = [$book1, $book2, $book3];
-//вывод
+
 foreach ($books as $b) {
     echo $b->getInfo();
     if ($b->isThick()) {
